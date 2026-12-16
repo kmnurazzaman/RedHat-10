@@ -1,0 +1,17 @@
+Temporarily lock an account is to disable password authentication
+ 
+passwd --lock User	#User can still login by using ssh key
+passwd --status User or chage -l User
+
+#To Unlock a user account
+passwd -u User
+
+#To completely disable an account
+usermod --expiredate 1 User
+
+or
+
+usermod --expiredate 1970-01-02 User
+
+#To reenabled an account
+usermod --expiredate "" User
