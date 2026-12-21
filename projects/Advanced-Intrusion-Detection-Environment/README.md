@@ -1,9 +1,5 @@
 # File Integrity Monitoring (FIM) with AIDE on RHEL
 
-![Platform](https://img.shields.io/badge/Platform-RHEL%20%7C%20Rocky%20%7C%20AlmaLinux-red)
-![Tool](https://img.shields.io/badge/Security-AIDE%20(HIDS)-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-
 ## Overview
 
 This repository provides a complete, production-ready deployment guide and configuration reference for **AIDE (Advanced Intrusion Detection Environment)** on Red Hat Enterprise Linux (RHEL) and compatible derivatives. 
@@ -34,8 +30,8 @@ AIDE acts as a host-based intrusion detection system (HIDS) by taking a cryptogr
 |                    /var/log/aide/aide.log                         |
 +-------------------------------------------------------------------+
 ```
+![aide --init](aide01.png)
 
----
 
 ## Prerequisites
 
@@ -103,6 +99,7 @@ Generate the initial snapshot and promote it to the active baseline database:
 sudo aide --init
 sudo mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
 ```
+![rename the aide.db.new.gz to aide.db.gz](aide02.png)
 
 ---
 
@@ -115,6 +112,8 @@ Compare the live filesystem against the baseline database:
 ```bash
 sudo aide --check
 ```
+![aide --check](aide03.png)
+
 
 #### Understanding Exit Codes
 
@@ -165,6 +164,9 @@ Type=oneshot
 ExecStart=/usr/sbin/aide --check
 ```
 
+![aide systemd service](aide04.png)
+
+
 2. Create `/etc/systemd/system/aide-check.timer`:
 
 ```ini
@@ -178,6 +180,8 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 ```
+![aide daily report automation timer](aide05.png)
+
 
 3. Enable and start the timer:
 
@@ -187,6 +191,8 @@ sudo systemctl enable --now aide-check.timer
 ```
 
 ---
+![enable aide-check.timer](aide06.png)
+
 
 ## Security Hardening Best Practices
 
