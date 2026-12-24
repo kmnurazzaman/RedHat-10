@@ -1,4 +1,4 @@
-#Rootkits#
+# Rootkits
 A tootkit is a collection of malicious computer software designed to enable access to a computer that is not otherwise allowed. After a successful intrusion into a system, usually the intruder will install a so aalled **Rootkit** to secure further access. Rootkit detection is dificult because a rootkit may be able to subvert the software that is intended to find it (rootkit scanner, antivirus)
 
 ## Overview & Architecture
